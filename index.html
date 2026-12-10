@@ -4,173 +4,197 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Radiobiology Plus — Calculadora radiobiológica para radioterapia</title>
-<meta name="description" content="Radiobiology Plus calcula la dosis biológica equivalente (BED) y te ayuda a compensar interrupciones en tratamientos de radioterapia. Disponible en Google Play.">
+<meta name="description" content="Radiobiology Plus: app para calcular la dosis biológica equivalente (BED/DBE) y compensar interrupciones en radioterapia, con calendario interactivo, tres opciones de gestión, informe PDF y curvas NTCP/TCP. Disponible en Google Play.">
+<meta property="og:title" content="Radiobiology Plus — Calculadora radiobiológica para radioterapia">
+<meta property="og:description" content="Compensa interrupciones en radioterapia con calendario interactivo y tres opciones de gestión. Sin conexión, en español e inglés.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://albadiazmartin.com/radiobiologyplus/img-calendario.webp">
+<link rel="icon" href="https://play-lh.googleusercontent.com/AvC_bs-Zj7iAGQ6vpN_y5oThkdr2ASFF3_yPc7NFtdQX2fxYkFURnePEdktV5fDX8FijPa49PU5LuAmFz7hS=w96">
 <style>
-  :root {
-    --primary: #2c6e91;
-    --primary-dark: #1d4d66;
-    --accent: #e8f4f8;
-    --text: #2b2b2b;
-    --muted: #5f6b73;
-    --bg: #ffffff;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
-  .hero {
-    background: linear-gradient(150deg, var(--primary) 0%, var(--primary-dark) 100%);
-    color: #fff;
-    text-align: center;
-    padding: 72px 24px 64px;
-  }
-  .hero img.icon {
-    width: 112px; height: 112px;
-    border-radius: 26px;
-    box-shadow: 0 8px 30px rgba(0,0,0,.35);
-    margin-bottom: 24px;
-  }
-  .hero h1 { font-size: 2.6rem; font-weight: 700; letter-spacing: .01em; }
-  .hero p.tagline {
-    max-width: 620px; margin: 18px auto 30px;
-    font-size: 1.15rem; opacity: .92;
-  }
-  .badge img { height: 64px; }
-  section { max-width: 960px; margin: 0 auto; padding: 56px 24px; }
-  h2 {
-    text-align: center; font-size: 1.7rem;
-    color: var(--primary-dark); margin-bottom: 36px;
-  }
-  .features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 24px;
-  }
-  .feature {
-    background: var(--accent);
-    border-radius: 14px;
-    padding: 26px 22px;
-  }
-  .feature h3 { font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 8px; }
-  .feature p { font-size: .95rem; color: var(--muted); }
-  .strategies { background: #f7fafb; }
-  .strategy {
-    display: flex; gap: 18px; align-items: flex-start;
-    max-width: 720px; margin: 0 auto 26px;
-  }
-  .strategy .num {
-    flex-shrink: 0;
-    width: 44px; height: 44px; border-radius: 50%;
-    background: var(--primary); color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 1.15rem;
-  }
-  .strategy h3 { font-size: 1.05rem; margin-bottom: 4px; }
-  .strategy p { font-size: .95rem; color: var(--muted); }
-  .audience { text-align: center; }
-  .audience ul {
-    list-style: none;
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
-    margin-top: 8px;
-  }
-  .audience li {
-    background: var(--accent);
-    border-radius: 999px;
-    padding: 10px 22px;
-    font-size: .95rem;
-    color: var(--primary-dark);
-  }
-  .cta {
-    text-align: center;
-    background: linear-gradient(150deg, var(--primary) 0%, var(--primary-dark) 100%);
-    color: #fff;
-  }
-  .cta h2 { color: #fff; margin-bottom: 16px; }
-  .cta p { max-width: 560px; margin: 0 auto 28px; opacity: .92; }
-  footer {
-    text-align: center; padding: 28px;
-    font-size: .85rem; color: var(--muted);
-  }
-  footer a { color: var(--primary); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
+:root{--primary:#2c6e91;--primary-dark:#1d4d66;--accent:#e8f4f8;--text:#2b2b2b;--muted:#5f6b73;--alt:#f7fafb}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',-apple-system,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.6;background:#fff}
+a{color:var(--primary)}
+.hero,.cta{background:linear-gradient(150deg,var(--primary),var(--primary-dark));color:#fff;text-align:center}
+.hero{padding:64px 24px 0;overflow:hidden}
+.hero img.icon{width:104px;height:104px;border-radius:24px;box-shadow:0 8px 30px rgba(0,0,0,.35);margin-bottom:20px}
+.hero h1{font-size:2.6rem;font-weight:700;line-height:1.15}
+.tagline{max-width:640px;margin:16px auto 26px;font-size:1.15rem;opacity:.93}
+.badge img{height:64px}
+.hero-phones{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin:44px auto 0;max-width:900px}
+.hero-phones .phone{flex:0 0 auto;width:min(240px,29vw)}
+.hero-phones .phone.side{width:min(210px,26vw);opacity:.96;margin-bottom:0}
+.phone{position:relative;background:#0e1411;border-radius:34px;padding:9px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.phone img{display:block;width:100%;height:auto;border-radius:26px;aspect-ratio:780/1600;object-fit:cover;object-position:top}
+.hero-phones .phone{border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:0}
+.hero-phones .phone img{border-bottom-left-radius:0;border-bottom-right-radius:0;aspect-ratio:780/1250}
+section{max-width:1040px;margin:0 auto;padding:60px 24px}
+h2{text-align:center;font-size:1.75rem;color:var(--primary-dark);margin-bottom:12px;line-height:1.25}
+.lead{text-align:center;max-width:680px;margin:0 auto 38px;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.feature{background:var(--accent);border-radius:14px;padding:24px 22px}
+.feature h3{font-size:1.05rem;color:var(--primary-dark);margin-bottom:8px}
+.feature p{font-size:.95rem;color:var(--muted)}
+.band{background:var(--alt);max-width:none;padding:0}
+.band>.inner{max-width:1040px;margin:0 auto;padding:60px 24px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.split.rev .shots{order:-1}
+.split>*{min-width:0}
+.strategy>div:last-child{min-width:0;flex:1}
+.split h3{font-size:1.4rem;color:var(--primary-dark);margin-bottom:12px;line-height:1.3}
+.split p{color:var(--muted);margin-bottom:12px}
+.split ul{margin:8px 0 0 20px;color:var(--muted)}
+.split li{margin-bottom:6px}
+.shots{display:flex;justify-content:center;gap:16px}
+.shots .phone{width:min(250px,42vw)}
+.strategies .strategy{display:flex;gap:18px;align-items:flex-start;max-width:760px;margin:0 auto 24px}
+.num{flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.strategy h3{font-size:1.1rem;color:var(--primary-dark)}
+.strategy p{font-size:.95rem;color:var(--muted)}
+.gallery{display:flex;gap:22px;overflow-x:auto;padding:8px 4px 24px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.gallery figure{flex:0 0 auto;width:230px;scroll-snap-align:center;text-align:center}
+.gallery figcaption{margin-top:12px;font-size:.92rem;color:var(--muted)}
+.gallery .phone{width:100%}
+.audience ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.audience li{background:var(--accent);border-radius:999px;padding:10px 22px;color:var(--primary-dark)}
+.note{max-width:760px;margin:30px auto 0;text-align:center;font-size:.9rem;color:var(--muted);background:var(--alt);border:1px solid #dce8ee;border-radius:12px;padding:14px 18px}
+.cta{padding:56px 24px}
+.cta h2{color:#fff;margin-bottom:14px}
+.cta p{max-width:560px;margin:0 auto 26px;opacity:.93}
+footer{text-align:center;padding:28px 20px;font-size:.85rem;color:var(--muted)}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:760px){
+ .hero h1{font-size:2.1rem}
+ .hero-phones{gap:10px}
+ .hero-phones .phone.side{display:none}
+ .hero-phones .phone{width:min(260px,70vw)}
+ .split{grid-template-columns:1fr;gap:28px}
+ .split.rev .shots{order:0}
+ .shots .phone{width:min(230px,46vw)}
+}
 </style>
 </head>
 <body>
 
-<div class="hero">
+<header class="hero">
   <img class="icon" src="https://play-lh.googleusercontent.com/AvC_bs-Zj7iAGQ6vpN_y5oThkdr2ASFF3_yPc7NFtdQX2fxYkFURnePEdktV5fDX8FijPa49PU5LuAmFz7hS=w224" alt="Icono de Radiobiology Plus">
   <h1>Radiobiology Plus</h1>
-  <p class="tagline">La herramienta que ayuda a los profesionales de la radioterapia a compensar tratamientos interrumpidos, con cálculo automático de la dosis biológica equivalente (BED).</p>
-  <a class="badge" href="https://play.google.com/store/apps/details?id=com.trendmobgames.radiobiology" target="_blank" rel="noopener">
-    <img src="https://play.google.com/intl/es-419/badges/static/images/badges/es_badge_web_generic.png" alt="Disponible en Google Play">
-  </a>
+  <p class="tagline">Herramienta de apoyo para profesionales de radioterapia: calcula la dosis biológica equivalente y compara cómo compensar un tratamiento interrumpido.</p>
+  <a class="badge" href="https://play.google.com/store/apps/details?id=com.trendmobgames.radiobiology" target="_blank" rel="noopener"><img src="https://play.google.com/intl/es-419/badges/static/images/badges/es_badge_web_generic.png" alt="Disponible en Google Play"></a>
+  <div class="hero-phones">
+    <div class="phone side"><img src="img-opciones.webp" alt="Pantalla de opciones de gestión con la tabla comparativa de DBE y fecha de fin" width="780" height="1250"></div>
+    <div class="phone"><img src="img-calendario.webp" alt="Calendario interactivo con días interrumpidos, doble sesión y fecha de fin" width="780" height="1250"></div>
+    <div class="phone side"><img src="img-plan.webp" alt="Pantalla del plan de tratamiento con fracciones, dosis, fecha de inicio y acelerador" width="780" height="1250"></div>
+  </div>
+</header>
+
+<section>
+  <h2>Qué hace la app</h2>
+  <p class="lead">Introduces el plan, marcas lo que ha pasado en el calendario y la app recalcula al instante la DBE del tumor y de los órganos de riesgo.</p>
+  <div class="features">
+    <div class="feature"><h3>Cálculo automático de DBE</h3><p>DBE (BED) del tumor y de los órganos de riesgo, con α/β propios y factor tiempo ajustable, incluyendo interrupciones accidentales o programadas.</p></div>
+    <div class="feature"><h3>Calendario interactivo</h3><p>Marca días interrumpidos, rangos, dobles sesiones, festivos y fines de semana. El nuevo fin de tratamiento se actualiza al momento.</p></div>
+    <div class="feature"><h3>Aceleradores y casos guardados</h3><p>Define los días de parada y los fines de semana de tratamiento de cada acelerador, y guarda tus casos para retomarlos más tarde.</p></div>
+    <div class="feature"><h3>Informe PDF y curvas NTCP/TCP</h3><p>Genera un informe del caso y visualiza las curvas NTCP y TCP con y sin interrupción.</p></div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="inner split">
+    <div>
+      <h3>Del plan al calendario en un minuto</h3>
+      <p>Elige un esquema habitual (30×2, 25×2, 15×2,67, 5×5…) o escribe el tuyo, indica el día de inicio y el acelerador. Los valores de α/β y el factor tiempo vienen con ajustes frecuentes y puedes cambiarlos.</p>
+      <ul>
+        <li>Número de fracciones y dosis por fracción.</li>
+        <li>Día de comienzo y acelerador asignado.</li>
+        <li>α/β del tumor y de los órganos de riesgo.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="phone"><img src="img-plan.webp" alt="Pantalla de información del tratamiento" width="780" height="1600" loading="lazy"></div>
+    </div>
+  </div>
 </div>
 
 <section>
-  <h2>Funciones principales</h2>
-  <div class="features">
-    <div class="feature">
-      <h3>Cálculo automático de BED</h3>
-      <p>Para el tumor y los órganos a riesgo (OAR), incorporando interrupciones accidentales o programadas del tratamiento.</p>
+  <div class="split rev">
+    <div>
+      <h3>Un calendario que te dice qué ha cambiado</h3>
+      <p>Toca un día para marcarlo como interrumpido; tócalo otra vez para una doble sesión. Los colores muestran las fracciones previstas, las impartidas, los días festivos y el fin original frente al nuevo fin.</p>
+      <ul>
+        <li>Comparación inmediata entre el plan inicial y el plan con interrupciones.</li>
+        <li>Fecha de fin original, nueva fecha de fin y fracciones recibidas hasta hoy.</li>
+      </ul>
     </div>
-    <div class="feature">
-      <h3>Calendario interactivo</h3>
-      <p>Visualiza y modifica el plan de tratamiento: marca días de interrupción o jornadas con doble sesión con colores intuitivos.</p>
-    </div>
-    <div class="feature">
-      <h3>Visualización en tiempo real</h3>
-      <p>Cada cambio se refleja al instante, mostrando cómo afecta a la BED del tumor y de los órganos a riesgo.</p>
-    </div>
-    <div class="feature">
-      <h3>Personalización avanzada</h3>
-      <p>Ajusta el número de fracciones, la dosis por sesión, la fecha de inicio, los valores de alfa/beta y el factor tiempo.</p>
+    <div class="shots">
+      <div class="phone"><img src="img-calendario.webp" alt="Calendario con interrupciones y doble sesión" width="780" height="1600" loading="lazy"></div>
     </div>
   </div>
 </section>
 
-<section class="strategies">
-  <h2>Tres estrategias de compensación</h2>
-  <div class="strategy">
-    <div class="num">1</div>
-    <div>
-      <h3>Recuperación mediante dobles sesiones</h3>
-      <p>Recoloca las sesiones perdidas en días puntuales sin extender el tratamiento, cuando las interrupciones son pocas.</p>
+<div class="band strategies">
+  <div class="inner">
+    <h2>Tres opciones para compensar</h2>
+    <p class="lead">La app propone tres formas de gestionar la interrupción y las coloca en una tabla comparativa con la DBE del tumor, la DBE de los órganos de riesgo y la fecha de fin.</p>
+    <div class="split" style="margin-bottom:36px">
+      <div>
+        <div class="strategy" style="max-width:none"><div class="num">1</div><div><h3>Recuperación con dobles sesiones</h3><p>Recoloca las fracciones perdidas en días concretos, sin alargar el tratamiento. Indicada cuando las interrupciones son pocas.</p></div></div>
+        <div class="strategy" style="max-width:none"><div class="num">2</div><div><h3>Ajuste de dosis sin alargar la duración</h3><p>Recalcula la dosis por fracción de las sesiones que quedan para mantener la duración total del tratamiento.</p></div></div>
+        <div class="strategy" style="max-width:none"><div class="num">3</div><div><h3>Sesiones adicionales al final</h3><p>Conserva el plan original y añade fracciones al final con un fraccionamiento modificado.</p></div></div>
+      </div>
+      <div class="shots">
+        <div class="phone"><img src="img-opciones.webp" alt="Tabla comparativa de las opciones de gestión" width="780" height="1600" loading="lazy"></div>
+        <div class="phone"><img src="img-opcion2.webp" alt="Detalle de la opción 2 con fracciones, dosis y DBE total" width="780" height="1600" loading="lazy"></div>
+      </div>
     </div>
   </div>
-  <div class="strategy">
-    <div class="num">2</div>
+</div>
+
+<section>
+  <div class="split">
     <div>
-      <h3>Ajuste de dosis sin alargar la duración</h3>
-      <p>Calcula automáticamente una nueva dosis para las sesiones restantes manteniendo la duración total del tratamiento.</p>
+      <h3>Curvas NTCP y TCP</h3>
+      <p>Ajusta los parámetros del modelo (TD50, n, m, α, β…) y compara las curvas de control tumoral y complicación del tejido sano, con la prolongación causada por las interrupciones.</p>
     </div>
-  </div>
-  <div class="strategy">
-    <div class="num">3</div>
-    <div>
-      <h3>Sesiones adicionales al final</h3>
-      <p>Conserva el plan original y añade nuevas sesiones con fraccionamiento modificado para compensar la interrupción.</p>
+    <div class="shots">
+      <div class="phone"><img src="img-curvas.webp" alt="Curvas NTCP y TCP con la prolongación por interrupciones" width="780" height="1600" loading="lazy"></div>
     </div>
   </div>
 </section>
 
-<section class="audience">
+<section style="padding-top:0">
+  <h2>Un vistazo a la app</h2>
+  <p class="lead">Desliza para ver las pantallas principales.</p>
+  <div class="gallery">
+    <figure><div class="phone"><img src="img-inicio.webp" alt="Pantalla de inicio" width="780" height="1600" loading="lazy"></div><figcaption>Inicio: casos guardados, aceleradores y «Sobre la App»</figcaption></figure>
+    <figure><div class="phone"><img src="img-plan.webp" alt="Plan de tratamiento" width="780" height="1600" loading="lazy"></div><figcaption>Plan del tratamiento</figcaption></figure>
+    <figure><div class="phone"><img src="img-calendario.webp" alt="Calendario interactivo" width="780" height="1600" loading="lazy"></div><figcaption>Calendario interactivo</figcaption></figure>
+    <figure><div class="phone"><img src="img-opciones.webp" alt="Comparación de opciones" width="780" height="1600" loading="lazy"></div><figcaption>Comparación de opciones</figcaption></figure>
+    <figure><div class="phone"><img src="img-curvas.webp" alt="Curvas NTCP y TCP" width="780" height="1600" loading="lazy"></div><figcaption>Curvas NTCP/TCP</figcaption></figure>
+  </div>
+</section>
+
+<section class="audience" style="padding-top:20px">
   <h2>¿Para quién es esta app?</h2>
   <ul>
     <li>Oncólogos radioterápicos</li>
-    <li>Físicos médicos</li>
+    <li>Radiofísicos y físicos médicos</li>
     <li>Radiólogos</li>
     <li>Residentes y estudiantes</li>
   </ul>
+  <p class="note">Rápida y sin conexión: útil en el hospital, en sesiones clínicas y con fines educativos. Disponible en español e inglés. Radiobiology Plus es una herramienta educativa y de apoyo: ninguna decisión clínica debe tomarse solo con su resultado, y la responsabilidad es del oncólogo radioterápico.</p>
 </section>
 
-<section class="cta">
-  <h2>Rápida, intuitiva y sin conexión</h2>
-  <p>Convierte un proceso complejo en algo visual, claro y accesible. Útil en el hospital, en sesiones clínicas y como herramienta educativa.</p>
-  <a class="badge" href="https://play.google.com/store/apps/details?id=com.trendmobgames.radiobiology" target="_blank" rel="noopener">
-    <img src="https://play.google.com/intl/es-419/badges/static/images/badges/es_badge_web_generic.png" alt="Disponible en Google Play">
-  </a>
+<section class="cta" style="max-width:none">
+  <h2>Descarga Radiobiology Plus</h2>
+  <p>Disponible en Google Play para móviles Android.</p>
+  <a class="badge" href="https://play.google.com/store/apps/details?id=com.trendmobgames.radiobiology" target="_blank" rel="noopener"><img src="https://play.google.com/intl/es-419/badges/static/images/badges/es_badge_web_generic.png" alt="Disponible en Google Play"></a>
 </section>
 
 <footer>
-  © Alba Díaz Martín · <a href="/">albadiazmartin.com</a> · Contacto: <a href="mailto:trendmobgames@gmail.com">trendmobgames@gmail.com</a>
+  © Alba Díaz Martín · <a href="https://albadiazmartin.com/">albadiazmartin.com</a> · <a href="https://albadiazmartin.com/radiobiology-privacy/">Política de privacidad</a> · Contacto: <a href="mailto:trendmobgames@gmail.com">trendmobgames@gmail.com</a>
 </footer>
 
 </body>
